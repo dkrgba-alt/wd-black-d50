@@ -1,0 +1,725 @@
+<title>D50 Thermal Blind Spot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+:root{
+  --ground:#EDF0F4;
+  --surface:#F8FAFC;
+  --surface-2:#E3E8EE;
+  --ink:#111821;
+  --ink-2:#3A4653;
+  --muted:#5A6675;
+  --rule:#D2DAE3;
+  --rule-strong:#B9C4D0;
+  --hot:#D64500;
+  --cool:#0D7FA8;
+  --hot-wash:rgba(214,69,0,.13);
+  --shadow:0 1px 2px rgba(17,24,33,.05),0 8px 24px -12px rgba(17,24,33,.18);
+
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:68ch;
+  --wide:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#10141A;
+    --surface:#171C24;
+    --surface-2:#1F2631;
+    --ink:#E3E9F0;
+    --ink-2:#BAC5D2;
+    --muted:#8A97A7;
+    --rule:#242C37;
+    --rule-strong:#36404E;
+    --hot:#E85F30;
+    --cool:#39A0C4;
+    --hot-wash:rgba(232,95,48,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#10141A;
+  --surface:#171C24;
+  --surface-2:#1F2631;
+  --ink:#E3E9F0;
+  --ink-2:#BAC5D2;
+  --muted:#8A97A7;
+  --rule:#242C37;
+  --rule-strong:#36404E;
+  --hot:#E85F30;
+  --cool:#39A0C4;
+  --hot-wash:rgba(232,95,48,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 24px 96px}
+.col{max-width:var(--measure);margin-inline:auto}
+
+/* ---------- masthead ---------- */
+.mast{padding:64px 0 40px;border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--f-mono);font-size:11.5px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 22px
+}
+.eyebrow span{white-space:nowrap}
+h1{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.03;
+  letter-spacing:-.028em;margin:0 0 20px;text-wrap:balance;
+}
+.dek{
+  font-size:clamp(1.05rem,2.2vw,1.28rem);line-height:1.5;color:var(--ink-2);
+  margin:0;max-width:56ch;text-wrap:pretty;
+}
+.dek b{font-weight:600;color:var(--ink)}
+
+/* ---------- stat row ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;margin:44px 0 0
+}
+.stat{background:var(--surface);padding:20px 22px}
+.stat .k{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 10px
+}
+.stat .v{
+  font-family:var(--f-display);font-weight:700;font-size:2.1rem;line-height:1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0 0 6px
+}
+.stat .v.hot{color:var(--hot)}
+.stat .v.cool{color:var(--cool)}
+.stat .n{font-size:14px;line-height:1.4;color:var(--muted);margin:0}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 0}
+h2{
+  font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2rem);
+  line-height:1.15;letter-spacing:-.022em;margin:0 0 6px;text-wrap:balance;
+}
+.sub{
+  font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--cool);margin:0 0 22px
+}
+h3{
+  font-family:var(--f-display);font-weight:600;font-size:1.12rem;
+  letter-spacing:-.01em;margin:36px 0 10px;text-wrap:balance;
+}
+p{margin:0 0 18px;text-wrap:pretty}
+a{color:var(--cool);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cool);outline-offset:3px;border-radius:2px}
+strong{font-weight:600}
+code{
+  font-family:var(--f-mono);font-size:.87em;background:var(--surface-2);
+  padding:.12em .38em;border-radius:3px;
+}
+
+/* ---------- figure / chart ---------- */
+figure{margin:34px 0;max-width:var(--wide)}
+.fig-head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin:0 0 4px}
+.fig-title{font-family:var(--f-display);font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.lg{display:flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2)}
+.sw{width:16px;height:3px;border-radius:2px;flex:none}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin:12px 0 0;max-width:66ch}
+
+.chart-box{
+  background:var(--surface);border:1px solid var(--rule);border-radius:5px;
+  padding:18px 16px 10px;box-shadow:var(--shadow);position:relative;
+}
+svg.chart{display:block;width:100%;height:auto;touch-action:none}
+.gridline{stroke:var(--rule);stroke-width:1}
+.axis-txt{
+  font-family:var(--f-mono);font-size:10.5px;fill:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.serie{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.endcap{stroke:var(--surface);stroke-width:2}
+.dlabel{font-family:var(--f-mono);font-size:11.5px;font-weight:500}
+.crossline{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;
+  padding:9px 11px;box-shadow:var(--shadow);font-family:var(--f-mono);font-size:11.5px;
+  line-height:1.6;color:var(--ink);white-space:nowrap;z-index:3;
+  font-variant-numeric:tabular-nums;
+}
+.tip .row{display:flex;align-items:center;gap:7px}
+.tip .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.tip .t{color:var(--muted);margin-bottom:4px}
+.tip .gap{margin-top:5px;padding-top:5px;border-top:1px solid var(--rule);color:var(--hot);font-weight:600}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+th,td{padding:10px 15px;text-align:left;border-bottom:1px solid var(--rule)}
+thead th{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);background:var(--surface-2);
+  border-bottom:1px solid var(--rule-strong);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.mono,th.mono{font-family:var(--f-mono);font-size:13px}
+.hot-cell{color:var(--hot);font-weight:600}
+.cool-cell{color:var(--cool);font-weight:600}
+
+/* ---------- code ---------- */
+pre{
+  font-family:var(--f-mono);font-size:12.8px;line-height:1.65;
+  background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--cool);
+  border-radius:4px;padding:16px 18px;overflow-x:auto;margin:22px 0;
+  color:var(--ink-2);
+}
+pre b{color:var(--hot);font-weight:600}
+pre i{color:var(--muted);font-style:normal}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--hot);
+  border-radius:4px;padding:20px 22px;margin:28px 0;
+}
+.callout p:last-child{margin-bottom:0}
+.callout .lbl{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--hot);margin:0 0 9px;
+}
+
+.limits{border-left-color:var(--rule-strong)}
+.limits .lbl{color:var(--muted)}
+
+ul,ol{margin:0 0 18px;padding-left:1.25em}
+li{margin-bottom:8px}
+
+hr.div{border:0;border-top:1px solid var(--rule);margin:60px 0 0}
+
+footer{padding:44px 0 0;color:var(--muted);font-size:14px}
+footer p{margin:0 0 10px}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .mast{padding:44px 0 32px}
+  section{padding:44px 0 0}
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="col">
+    <p class="eyebrow">
+      <span>Hardware forensics</span><span>·</span>
+      <span>WD_BLACK D50 Game Dock</span><span>·</span>
+      <span>2026-08-20</span>
+    </p>
+    <h1>The D50 measures its own temperature. It is wrong by 30&nbsp;°C.</h1>
+    <p class="dek">
+      Owners of WD&#95;BLACK&#39;s Thunderbolt&nbsp;3 dock have reported for years that its
+      built-in fan never spins, even as the internal SSD cooks. Read-only instrumentation
+      of the dock&#39;s undocumented USB interfaces suggests why: <b>the sensor the dock
+      reports from is thermally decoupled from the drive it is supposed to protect.</b>
+    </p>
+  </div>
+
+  <div class="col">
+    <div class="stats">
+      <div class="stat">
+        <p class="k">SSD hotspot, under load</p>
+        <p class="v hot">93 °C</p>
+        <p class="n">NVMe Temperature Sensor 1</p>
+      </div>
+      <div class="stat">
+        <p class="k">What the dock reported</p>
+        <p class="v cool">63 °C</p>
+        <p class="n">Dock thermistor, same instant</p>
+      </div>
+      <div class="stat">
+        <p class="k">Fan activity observed</p>
+        <p class="v">None</p>
+        <p class="n">Telemetry and audible, both</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <p class="sub">Summary</p>
+    <h2>What was found</h2>
+    <p>
+      The dock exposes two USB interfaces that appear in no public database and are
+      described in no vendor documentation. Enumerating them, decompiling the vendor
+      software, and then listening to the hardware directly produced a consistent
+      picture across four independent layers of evidence.
+    </p>
+    <ul>
+      <li><code>1058:2664</code> is an <strong>ENE Technology RGB controller</strong> speaking the
+        ASUS Aura USB protocol — a protocol already reverse-engineered and documented by OpenRGB.</li>
+      <li><code>1058:2650</code> is the dock itself. It is a <strong>one-way telemetry beacon</strong>:
+        it streams two temperatures at 1&nbsp;Hz and refuses every read request with a USB STALL.</li>
+      <li>The vendor&#39;s own Dashboard software contains <strong>no fan control of any kind</strong> —
+        not a string, not a symbol, not a config key.</li>
+      <li>The temperature the dock reports rises at <strong>0.618×</strong> the rate of the SSD&#39;s own
+        sensor, and sits 30&nbsp;°C below it under load.</li>
+    </ul>
+    <p>
+      Every measurement below is read-only. No byte was written to the device, and no
+      firmware was modified.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Layer 1 — Enumeration</p>
+    <h2>Two interfaces nobody documented</h2>
+    <p>
+      With the dock attached over Thunderbolt&nbsp;3, macOS enumerates six USB devices behind
+      it. Four are ordinary — two hub pairs, a Realtek NIC, a Realtek audio codec. Two are not.
+      Both carry Western Digital&#39;s vendor ID and the product string <code>WD_BLACK D50</code>,
+      and neither corresponds to storage: the dock&#39;s NVMe drive rides PCIe and never appears
+      on the USB tree at all.
+    </p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th class="mono">VID:PID</th><th>Interfaces</th><th>Reports</th><th>Identity</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">1058:2650</td>
+          <td>HID, usage page <code>0xFF00</code></td>
+          <td class="mono">IN×1 (4&nbsp;B), OUT×4 (1&nbsp;B), status×2</td>
+          <td>The dock — telemetry</td>
+        </tr>
+        <tr>
+          <td class="mono">1058:2664</td>
+          <td>Vendor class <code>0xFF</code> + HID <code>0xFF72</code></td>
+          <td class="mono">64&nbsp;B in / 64&nbsp;B out, report&nbsp;<code>0xEC</code></td>
+          <td>ENE RGB controller</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>
+      Both links negotiate at 12&nbsp;Mbit/s full speed, which alone rules out storage. The
+      second device&#39;s descriptor is a match for a protocol that is already public:
+    </p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th>Property</th><th>ASUS Aura USB spec</th><th>Measured on <code>1058:2664</code></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Message length</td><td class="num">65 bytes, zero-filled</td><td class="num cool-cell">65 bytes</td></tr>
+        <tr><td>Leading byte, all commands</td><td class="num">0xEC</td><td class="num cool-cell">Report ID 0xEC</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>
+      The documented Aura opcode set covers firmware identification, a configuration table,
+      colour writes, and firmware update. <strong>There is no fan command in it.</strong>
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Layer 2 — The vendor software</p>
+    <h2>Dashboard has no fan code</h2>
+    <p>
+      SanDisk Dashboard 5.2.2.3 — the successor to WD&#95;BLACK Dashboard, and the only
+      software that ever controlled this dock — was downloaded from the vendor CDN, verified
+      by Authenticode signature, and unpacked without ever being executed. Its device support
+      table names the dock outright:
+    </p>
+    <pre><i>enable\model.bkp — VID/PID keyed in decimal, 4184 = 0x1058, 9808 = 0x2650</i>
+{
+  "criteria":     <b>"vid4184pid9808"</b>,
+  "friendly_name": "WD_BLACK D50 Game Dock",
+  "image_name":    "loki_icon.png",     <i>← internal codename: loki</i>
+  "features":      { "temperature": true, "smart": true, ... }
+}</pre>
+    <p>
+      That codename leads to <code>loki_hal_setup.exe</code>, a WiX Burn bundle whose payload
+      settles the second device&#39;s identity completely:
+    </p>
+    <pre><i>AacSetup.msi metadata</i>
+Subject : <b>"Ene QSI Loki RGB LED ctrl"</b>
+Author  : <b>ENE TECHNOLOGY INC.</b>
+Payload : HAL_DLL_X64, HAL_DLL_X86, AsusInstallVerifier.exe
+
+<i>HAL_DLL_X64, PE export table</i>
+Internal name : <b>IAacLedDeviceHal.dll</b>
+Exports       : DllGetClassObject, DllRegisterServer, …   <i>(in-proc COM server)</i>
+Imports       : SETUPAPI, KERNEL32, ADVAPI32, ole32, OLEAUT32, <b>WINUSB.DLL</b></pre>
+    <p>
+      WinUSB binds to vendor-class interfaces, which is exactly what <code>1058:2664</code>
+      exposes. The RGB path is fully accounted for. The fan is not — and a symbol-level
+      search settles that too.
+    </p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th>Searched</th><th>Scope</th><th class="mono">fan / cool / rpm / pwm</th><th class="mono">led / rgb</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Config vocabulary</td><td class="num">50 keys</td><td class="num hot-cell">0</td><td class="num">4</td></tr>
+        <tr><td><code>pcie_dll.dll</code> exports</td><td class="num">361 symbols</td><td class="num hot-cell">0</td><td class="num">8</td></tr>
+        <tr><td>Aura opcode set</td><td class="num">6 documented</td><td class="num hot-cell">0</td><td class="num">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>
+      The LED column is the control: the same method that finds eight LED symbols in a fully
+      symbolised export table finds zero fan symbols. And <code>Dashboard.exe</code> imports
+      neither <code>hid.dll</code> nor <code>winusb.dll</code> — it enumerates the dock through
+      SetupAPI and hands RGB to the ENE COM object. It never opens the telemetry device at all.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Layer 3 — Listening to the hardware</p>
+    <h2>A beacon that only talks</h2>
+    <p>
+      An IOKit HID listener attached to <code>1058:2650</code> shows the dock transmitting
+      without ever being asked. Once per second, indefinitely, whether or not any vendor
+      software is running:
+    </p>
+    <pre>[+0.52s] INPUT id=7 len=5   07 00 00 <b>34 37</b>
+[+1.51s] INPUT id=7 len=5   07 00 00 <b>34 37</b>
+[+2.50s] INPUT id=7 len=5   07 00 00 <b>34 37</b>   <i>← 0x34 = 52, 0x37 = 55</i></pre>
+    <p>
+      Those two bytes track temperature, as the next section shows. The first two bytes never
+      changed under any condition tested. Attempts to read the device&#39;s Feature reports —
+      the seven report IDs its own descriptor advertises as readable — all failed identically:
+    </p>
+    <pre>GET_REPORT(Feature), IDs 1–7, four buffer sizes each
+  → <b>0xE0005000  kUSBHostReturnPipeStalled</b>
+     "Pipe has issued a STALL handshake"</pre>
+    <p>
+      This is not the operating system refusing, and not a size mismatch. A STALL is the
+      device firmware itself declining the request. The descriptor advertises capabilities the
+      firmware does not implement — the signature of a generic MCU HID template left unedited.
+    </p>
+    <p>
+      That yields a useful constraint <em>without writing anything</em>: if the firmware has no
+      handler for reading report IDs 1–4, it is unlikely to have a working write handler behind
+      the same IDs. The four output toggles that looked, on paper, like the last candidate for a
+      fan switch are probably not wired to anything.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Layer 4 — The gap</p>
+    <h2>Two thermometers, one drive</h2>
+    <p>
+      With the internal fan connector attached and supplemental cooling removed, a read-only
+      load was applied to the dock&#39;s SSD while both measurement systems were logged on one
+      timeline. The run was cut automatically at a preset ceiling after 93 seconds.
+    </p>
+  </div>
+
+  <figure>
+    <div class="fig-head">
+      <span class="fig-title">Sustained read load, 93 s</span>
+      <span class="legend">
+        <span class="lg"><span class="sw" style="background:var(--hot)"></span>SSD sensor 1</span>
+        <span class="lg"><span class="sw" style="background:var(--cool)"></span>Dock thermistor</span>
+      </span>
+    </div>
+    <div class="chart-box" id="cbox">
+      <svg class="chart" id="chart" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="Line chart: SSD sensor 1 rises from 68 to 93 degrees Celsius over 93 seconds while the dock's own thermistor rises only from 52 to 63, the gap widening to 30 degrees."></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <figcaption>
+      The shaded band is the measurement error the dock operates under. It opens from 16&nbsp;°C
+      at idle to 30&nbsp;°C under load — the gap grows precisely when cooling matters most.
+      Hover for values.
+    </figcaption>
+  </figure>
+
+  <div class="col">
+    <p>
+      Least-squares regression over the 30 samples gives the dock&#39;s reported temperature as
+      a function of the drive&#39;s composite temperature:
+    </p>
+    <pre>b2 = <b>0.618</b> × composite + 18.8        <i>n = 30, monotonic</i></pre>
+    <p>
+      Inverting that relation asks the question that matters. If the dock&#39;s fan threshold is
+      evaluated against the dock&#39;s own sensor — the only temperature it demonstrably knows —
+      how hot must the drive be before that threshold is crossed?
+    </p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th>Dock sensor reaches</th><th>Required SSD composite</th><th>Drive status at that point</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">65 °C</td><td class="num">75 °C</td><td>Hot but within spec</td></tr>
+        <tr><td class="num">70 °C</td><td class="num">83 °C</td><td>1 °C below warning threshold</td></tr>
+        <tr><td class="num">75 °C</td><td class="num hot-cell">91 °C</td><td class="hot-cell">Past warning (84) and critical (88)</td></tr>
+        <tr><td class="num">80 °C</td><td class="num hot-cell">99 °C</td><td class="hot-cell">Far past critical</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <div class="callout">
+      <p class="lbl">The consequence</p>
+      <p>
+        If the dock&#39;s fan trigger sits at any ordinary value — 70&nbsp;°C, 75&nbsp;°C — the
+        drive must exceed its own critical threshold before the dock notices. <strong>The SSD
+        throttles, or shuts down to protect itself, before the fan is ever asked to
+        spin.</strong> The cooling system is not broken so much as aimed at the wrong place.
+      </p>
+    </div>
+    <p>
+      This single mechanism accounts for every symptom on record: reviewers measuring
+      77–80&nbsp;°C drive temperatures with a silent fan (the dock would have been reading
+      roughly 66&nbsp;°C); the test unit&#39;s own SMART log showing 59 minutes above 84&nbsp;°C
+      and 39 minutes above 88&nbsp;°C across 1,245 power-on hours; and an idle temperature above
+      75&nbsp;°C before its owner bolted an external fan to the chassis.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Scope</p>
+    <h2>What this does not establish</h2>
+    <div class="callout limits">
+      <p class="lbl">Stated limits</p>
+      <ul style="margin-bottom:0">
+        <li>The first two telemetry bytes are <em>presumed</em> fan-related because they sit
+          beside two confirmed temperatures. They never changed, so whether they encode RPM,
+          PWM duty, or something unrelated is undetermined.</li>
+        <li>This does not prove the fan never runs. It establishes that the fan did not run at
+          a 93&nbsp;°C drive hotspot and a 63&nbsp;°C dock reading, confirmed both by telemetry
+          and by ear.</li>
+        <li>The dock&#39;s actual threshold value is unknown and stays unknown. Reading it would
+          require dumping firmware, which risks bricking the device for no practical gain.</li>
+        <li>The output reports were never written to. The conclusion that they are inert is an
+          inference from the STALL behaviour, not a test.</li>
+      </ul>
+    </div>
+    <p>
+      One experiment would settle the threshold question safely: heat the dock&#39;s own sensor
+      locally while keeping the SSD cool with external airflow. That is a physical test, not a
+      software one — and since no software path to the fan exists, the answer would be
+      satisfying rather than useful.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Method</p>
+    <h2>Reproducing this</h2>
+    <p>
+      Everything here runs on macOS with no kernel extension, no <code>sudo</code>, and no
+      writes to the dock. Enumerate first:
+    </p>
+    <pre>ioreg -p IOUSB -l -w 0 | grep -A20 "WD_BLACK D50"
+system_profiler SPThunderboltDataType</pre>
+    <p>
+      Read the drive&#39;s real temperatures — note that the composite figure understates the
+      hotspot by roughly 18&nbsp;°C, so <code>Temperature Sensor 1</code> is the number that
+      matters:
+    </p>
+    <pre>smartctl -A /dev/diskN | grep -E "^Temperature"
+
+<i>Temperature:            50 Celsius   ← composite, what most tools show</i>
+<i>Temperature Sensor 1:   68 Celsius   ← the actual hotspot</i></pre>
+    <p>
+      The telemetry itself needs an <code>IOHIDManager</code> client matching
+      <code>0x1058:0x2650</code>, registering an input-report callback and printing what
+      arrives. The device requires no special entitlement — its vendor usage page puts it
+      outside the Input Monitoring privacy gate — and it starts talking the moment the
+      interface is opened.
+    </p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section>
+  <div class="col">
+    <p class="sub">Reference</p>
+    <h2>Device card</h2>
+    <p>
+      Recorded here because neither ID currently resolves in any public USB database.
+    </p>
+    <pre><b>1058:2650</b>  WD_BLACK D50 Game Dock — telemetry
+  Full speed (12 Mbit/s), composite, no serial, bcdDevice 0x1070
+  IF0: HID, subclass 0, protocol 0, 2 endpoints
+  Report descriptor:
+    06FF00 0901 A101
+      8501..8504  1 byte, logical 0–1, Feature + OUTPUT   <i>(inert — STALLs)</i>
+      8505, 8506  1 bit  INPUT + Feature, 7-bit padding   <i>(never seen)</i>
+      8507        4 byte, logical 0–255, INPUT + Feature  <i>(1 Hz telemetry)</i>
+    C0
+  Payload: <b>[ ?, ?, temp_A, temp_B ]</b>  — bytes 2 and 3 are °C
+
+<b>1058:2664</b>  ENE RGB controller — ASUS Aura USB protocol
+  Full speed, composite, serial "9876543210" <i>(MCU default)</i>
+  IF0: vendor class 0xFF/0xFF/0xFF, 0 endpoints  <i>← WinUSB binds here</i>
+  IF1: HID, usage page 0xFF72, report 0xEC, 64 B in / 64 B out
+  Driver: ENE_QSI_Loki_HAL 1.0.3.0 — IAacLedDeviceHal.dll</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <p>
+      Tested on a WD&#95;BLACK D50 Game Dock (Thunderbolt&nbsp;3, firmware 61.61, link controller
+      1.43.0) with a WD PC SN740 SDDPTQE-2T00, attached to an Apple M1&nbsp;Pro running macOS 15.
+      Vendor software examined was SanDisk Dashboard 5.2.2.3, signature verified, never executed.
+    </p>
+    <p>
+      All device interaction was read-only. No firmware was written, no unknown opcode was sent,
+      and the drive&#39;s SMART warning and critical temperature counters were unchanged by this
+      testing.
+    </p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const D=[{t:0,s1:68,c:50,b2:52,b3:55},{t:3,s1:76,c:55,b2:53,b3:55},{t:6,s1:79,c:57,b2:54,b3:55},
+  {t:9,s1:82,c:60,b2:54,b3:55},{t:12,s1:83,c:61,b2:55,b3:55},{t:15,s1:83,c:61,b2:56,b3:55},
+  {t:19,s1:84,c:62,b2:56,b3:55},{t:22,s1:84,c:62,b2:57,b3:55},{t:25,s1:85,c:63,b2:57,b3:55},
+  {t:28,s1:86,c:64,b2:58,b3:55},{t:31,s1:86,c:64,b2:58,b3:55},{t:34,s1:88,c:66,b2:59,b3:55},
+  {t:37,s1:87,c:65,b2:59,b3:56},{t:40,s1:88,c:66,b2:59,b3:56},{t:43,s1:88,c:66,b2:59,b3:56},
+  {t:46,s1:89,c:67,b2:60,b3:56},{t:50,s1:89,c:67,b2:60,b3:56},{t:53,s1:90,c:68,b2:60,b3:56},
+  {t:56,s1:88,c:66,b2:61,b3:56},{t:59,s1:90,c:68,b2:61,b3:56},{t:62,s1:89,c:67,b2:61,b3:56},
+  {t:65,s1:91,c:69,b2:61,b3:56},{t:68,s1:90,c:68,b2:62,b3:57},{t:71,s1:91,c:69,b2:62,b3:57},
+  {t:74,s1:92,c:70,b2:62,b3:57},{t:77,s1:92,c:70,b2:62,b3:57},{t:81,s1:92,c:70,b2:62,b3:57},
+  {t:84,s1:92,c:70,b2:63,b3:57},{t:90,s1:92,c:70,b2:63,b3:57},{t:93,s1:93,c:71,b2:63,b3:57}];
+
+  const W=900,H=400,M={t:22,r:96,b:42,l:52};
+  const PW=W-M.l-M.r, PH=H-M.t-M.b;
+  const X0=0,X1=93,Y0=45,Y1=100;
+  const sx=v=>M.l+(v-X0)/(X1-X0)*PW;
+  const sy=v=>M.t+(1-(v-Y0)/(Y1-Y0))*PH;
+  const path=k=>D.map((d,i)=>(i?'L':'M')+sx(d.t).toFixed(1)+' '+sy(d[k]).toFixed(1)).join(' ');
+
+  const band = D.map((d,i)=>(i?'L':'M')+sx(d.t).toFixed(1)+' '+sy(d.s1).toFixed(1)).join(' ')
+    + ' ' + D.slice().reverse().map(d=>'L'+sx(d.t).toFixed(1)+' '+sy(d.b2).toFixed(1)).join(' ') + ' Z';
+
+  let g='';
+  for(let v=50;v<=100;v+=10){
+    g+=`<line class="gridline" x1="${M.l}" y1="${sy(v)}" x2="${M.l+PW}" y2="${sy(v)}"/>`;
+    g+=`<text class="axis-txt" x="${M.l-10}" y="${sy(v)+3.5}" text-anchor="end">${v}°</text>`;
+  }
+  for(let v=0;v<=90;v+=30){
+    g+=`<text class="axis-txt" x="${sx(v)}" y="${M.t+PH+22}" text-anchor="middle">${v}s</text>`;
+  }
+  g+=`<text class="axis-txt" x="${M.l+PW/2}" y="${H-6}" text-anchor="middle">elapsed under load</text>`;
+
+  const last=D[D.length-1];
+  const svg=document.getElementById('chart');
+  svg.innerHTML =
+    `<path d="${band}" fill="var(--hot-wash)"/>`+g+
+    `<path class="serie" d="${path('s1')}" stroke="var(--hot)"/>`+
+    `<path class="serie" d="${path('b2')}" stroke="var(--cool)"/>`+
+    `<g id="cross" style="opacity:0">
+       <line class="crossline" y1="${M.t}" y2="${M.t+PH}"/>
+       <circle r="5" fill="var(--hot)" class="endcap"/>
+       <circle r="5" fill="var(--cool)" class="endcap"/>
+     </g>`+
+    `<circle cx="${sx(last.t)}" cy="${sy(last.s1)}" r="4.5" fill="var(--hot)" class="endcap"/>`+
+    `<circle cx="${sx(last.t)}" cy="${sy(last.b2)}" r="4.5" fill="var(--cool)" class="endcap"/>`+
+    `<text class="dlabel" x="${sx(last.t)+11}" y="${sy(last.s1)+4}" fill="var(--hot)">93° SSD</text>`+
+    `<text class="dlabel" x="${sx(last.t)+11}" y="${sy(last.b2)+4}" fill="var(--cool)">63° dock</text>`+
+    `<text class="dlabel" x="${sx(58)}" y="${sy(78)}" fill="var(--hot)" text-anchor="middle" opacity=".95">30° gap</text>`+
+    `<rect id="hit" x="${M.l}" y="${M.t}" width="${PW}" height="${PH}" fill="transparent"/>`;
+
+  const cross=svg.querySelector('#cross'), hit=svg.querySelector('#hit');
+  const cl=cross.querySelector('line'), cs=cross.querySelectorAll('circle');
+  const tip=document.getElementById('tip'), box=document.getElementById('cbox');
+
+  function move(ev){
+    const r=svg.getBoundingClientRect();
+    const px=ev.clientX!=null?ev.clientX:(ev.touches&&ev.touches[0].clientX);
+    if(px==null) return;
+    const vx=(px-r.left)/r.width*W;
+    const tv=X0+(vx-M.l)/PW*(X1-X0);
+    let best=0,bd=1e9;
+    D.forEach((d,i)=>{const dd=Math.abs(d.t-tv); if(dd<bd){bd=dd;best=i;}});
+    const d=D[best], x=sx(d.t);
+    cross.style.opacity=1;
+    cl.setAttribute('x1',x); cl.setAttribute('x2',x);
+    cs[0].setAttribute('cx',x); cs[0].setAttribute('cy',sy(d.s1));
+    cs[1].setAttribute('cx',x); cs[1].setAttribute('cy',sy(d.b2));
+    tip.style.opacity=1;
+    tip.innerHTML=`<div class="t">${d.t}s under load</div>`+
+      `<div class="row"><span class="dot" style="background:var(--hot)"></span>SSD sensor 1 &nbsp;<b>${d.s1}°C</b></div>`+
+      `<div class="row"><span class="dot" style="background:var(--cool)"></span>Dock sensor &nbsp;<b>${d.b2}°C</b></div>`+
+      `<div class="gap">gap ${d.s1-d.b2}°C</div>`;
+    const bx=box.getBoundingClientRect();
+    let lx=(x/W)*bx.width+14;
+    if(lx+180>bx.width) lx=(x/W)*bx.width-190;
+    tip.style.left=Math.max(6,lx)+'px';
+    tip.style.top=((sy(d.b2)/H)*bx.height-8)+'px';
+  }
+  function leave(){cross.style.opacity=0;tip.style.opacity=0;}
+  hit.addEventListener('mousemove',move);
+  hit.addEventListener('mouseleave',leave);
+  hit.addEventListener('touchmove',function(e){move(e);},{passive:true});
+  hit.addEventListener('touchend',leave);
+})();
+</script>
